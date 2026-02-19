@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading.....</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Confetti Animation */
+        .confetti {
+            position: fixed;
+            top: -10%;
+            z-index: -1;
+            user-select: none;
+            animation: fall linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(720deg); }
+        }
+
+        #container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            max-width: 450px;
+            width: 85%;
+            z-index: 10;
+        }
+
+        h1 { color: #d63384; font-size: 2.2rem; margin-bottom: 10px; }
+        h2 { color: #555; font-size: 1.2rem; font-weight: normal; margin-bottom: 20px; }
+        
+        /* Gift Box Animation */
+        .gift-box {
+            font-size: 100px;
+            cursor: pointer;
+            margin: 20px 0;
+            display: inline-block;
+            animation: shake 2s infinite cubic-bezier(.36,.07,.19,.97) both;
+            transition: transform 0.3s;
+        }
+        .gift-box:hover { transform: scale(1.1); }
+
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-2px, 0, 0) rotate(-5deg); }
+            20%, 80% { transform: translate3d(4px, 0, 0) rotate(5deg); }
+            30%, 50%, 70% { transform: translate3d(-6px, 0, 0) rotate(-5deg); }
+            40%, 60% { transform: translate3d(6px, 0, 0) rotate(5deg); }
+        }
+
+        /* Vouchers */
+        .voucher {
+            background: #fff0f3;
+            border: 2px dashed #ff4d6d;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #d63384;
+            transition: 0.3s;
+        }
+        .voucher:hover {
+            background: #ff4d6d;
+            color: white;
+            transform: scale(1.02);
+        }
+
+        .hidden { display: none !important; }
+        .hint { color: #888; font-size: 0.9rem; margin-top: 20px; }
+
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-ukulele.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="container">
+        
+        <div id="page1">
+            <h1>Special Delivery! 💌</h1>
+            <p>You have a secure package waiting.</p>
+            <div class="gift-box" onclick="openGift()">🎁</div>
+            <p class="hint">Tap the box to open it!</p>
+        </div>
+
+        <div id="page2" class="hidden">
+            <h1>Happy Birthday! 🎂</h1>
+            <h2>To my beautiful wife and favorite person.</h2>
+            
+            <p style="font-size: 1rem; color: #444; line-height: 1.5; text-align: justify; padding: 0 10px;">
+                I am so incredibly proud of the woman you are. Watching you crush your MBA this year has been amazing, and I cannot wait for all the beautiful adventures ahead of us—from right here at home to our dream life in Europe in 2027.
+            </p>
+
+            <p style="font-weight: bold; color: #d63384; margin-top: 20px;">Tap to claim your Birthday Vouchers:</p>
+            
+            <div class="voucher" onclick="claimVoucher('A Romantic Birthday Dinner Date 🍽️')">
+                🎟️ Claim: 1 Romantic Dinner
+            </div>
+            <div class="voucher" onclick="claimVoucher('Unlimited MBA Study Snacks & Coffee ☕')">
+                🎟️ Claim: Unlimited MBA Study Snacks
+            </div>
+            <div class="voucher" onclick="claimVoucher('One VIP Ticket to Europe 2027 ✈️')">
+                🎟️ Claim: 1 VIP Ticket to Europe (2027)
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        // Start the celebration
+        function openGift() {
+            // Play upbeat background music
+            const music = document.getElementById('bgMusic');
+            music.volume = 0.5;
+            music.play().catch(e => console.log("Audio play prevented"));
+
+            // Switch pages
+            document.getElementById('page1').classList.add('hidden');
+            document.getElementById('page2').classList.remove('hidden');
+            
+            // Start Confetti Shower
+            startConfetti();
+        }
+
+        // Confetti Animation Logic
+        function createConfetti() {
+            const items = ['🎉', '🎈', '✨', '🎂', '💖'];
+            const item = document.createElement('div');
+            item.classList.add('confetti');
+            item.innerHTML = items[Math.floor(Math.random() * items.length)];
+            item.style.left = Math.random() * 100 + 'vw';
+            item.style.fontSize = Math.random() * 20 + 20 + 'px';
+            item.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(item);
+
+            setTimeout(() => { item.remove(); }, 5000);
+        }
+
+        function startConfetti() {
+            // Burst of confetti immediately
+            for(let i=0; i<30; i++) {
+                setTimeout(createConfetti, i * 100);
+            }
+            // Continuous falling confetti
+            setInterval(createConfetti, 400);
+        }
+
+        // WhatsApp notification trick for the vouchers
+        function claimVoucher(voucherName) {
+            // Replace with your WhatsApp number (include 880 for BD)
+            const yourPhoneNumber = "8801xxxxxxxxx"; 
+            const message = `Yay! I am claiming my birthday voucher for: ${voucherName} ❤️`;
+            
+            alert(`Voucher "${voucherName}" claimed! Sending notification to your husband...`);
+            
+            setTimeout(function() {
+                window.open(`https://wa.me/${yourPhoneNumber}?text=${encodeURIComponent(message)}`, '_blank');
+            }, 500);
+        }
+    </script>
+</body>
+</html>
